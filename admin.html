@@ -1,0 +1,35 @@
+<!-- admin.html: Admin Dashboard -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Gym Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar"></div>
+  <main class="main-content fade-in">
+    <h2>Admin Dashboard</h2>
+    <div class="dashboard-cards">
+      <div class="card gradient-card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Total Members</h3>
+        <div id="totalMembers" class="admin-stat"></div>
+      </div>
+      <div class="card gradient-card">
+        <i class="fa-solid fa-user-check"></i>
+        <h3>Active Members</h3>
+        <div id="activeMembers" class="admin-stat"></div>
+      </div>
+      <div class="card gradient-card">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <h3>Pending Renewals</h3>
+        <div id="pendingRenewals" class="admin-stat"></div>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

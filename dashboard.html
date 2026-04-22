@@ -1,0 +1,32 @@
+<!-- dashboard.html: User Dashboard -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Gym Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar"></div>
+  <main class="main-content fade-in">
+    <h2 id="welcomeMsg"></h2>
+    <div class="dashboard-cards">
+      <div class="card gradient-card" onclick="location.href='workout.html'">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h3>Today's Workout</h3>
+      </div>
+      <div class="card gradient-card" onclick="location.href='meal.html'">
+        <i class="fa-solid fa-utensils"></i>
+        <h3>Meal Plan</h3>
+      </div>
+      <div class="card gradient-card" onclick="location.href='membership.html'">
+        <i class="fa-solid fa-id-card"></i>
+        <h3>Membership Status</h3>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+/* styles.css: Main Stylesheet for Gym Management Website */
+:root {
+  --bg-dark: #181a20;
+  --bg-card: #23262f;
+  --neon: #00ffe7;
+  --neon2: #ff00c8;
+  --gradient: linear-gradient(90deg, #00ffe7 0%, #ff00c8 100%);
+  --text-main: #fff;
+  --text-muted: #b0b3b8;
+  --accent: #00ffe7;
+  --danger: #ff4d4f;
+  --success: #00ff99;
+  --shadow: 0 4px 24px 0 rgba(0,0,0,0.2);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  transition: background 0.3s;
+}
+
+.login-bg {
+  background: radial-gradient(circle at 60% 40%, #23262f 0%, #181a20 100%);
+}
+
+.neon-text {
+  color: var(--neon);
+  text-shadow: 0 0 8px var(--neon2), 0 0 16px var(--neon);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.fade-in {
+  animation: fadeIn 0.7s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+.login-container {
+  max-width: 350px;
+  margin: 80px auto;
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem 2rem 2rem;
+  text-align: center;
+}
+
+.login-form .input-group {
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+.login-form label {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+.login-form input {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: none;
+  background: #22242c;
+  color: var(--text-main);
+  margin-top: 0.3rem;
+  font-size: 1rem;
+}
+.btn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.neon-btn {
+  background: var(--gradient);
+  color: #181a20;
+  box-shadow: 0 0 12px var(--neon2);
+}
+.neon-btn:hover {
+  background: var(--neon2);
+  color: #fff;
+}
+
+.error-msg {
+  color: var(--danger);
+  margin-top: 0.5rem;
+  min-height: 1.2em;
+}
+.success-msg {
+  color: var(--success);
+  margin-top: 0.5rem;
+  min-height: 1.2em;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 220px;
+  height: 100vh;
+  background: #1a1d25;
+  box-shadow: 2px 0 16px 0 rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  padding-top: 2rem;
+  transition: left 0.3s;
+}
+.sidebar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--neon);
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+}
+.sidebar nav {
+  flex: 1;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sidebar li {
+  margin-bottom: 1.2rem;
+}
+.sidebar a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px 0 0 8px;
+  transition: background 0.2s, color 0.2s;
+}
+.sidebar a.active, .sidebar a:hover {
+  background: var(--gradient);
+  color: #181a20;
+}
+.sidebar .logout-btn {
+  margin: 2rem 1.5rem 0 1.5rem;
+  background: var(--neon2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sidebar .logout-btn:hover {
+  background: var(--danger);
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 220px;
+  padding: 2.5rem 2rem 2rem 2rem;
+  min-height: 100vh;
+  background: transparent;
+  transition: margin-left 0.3s;
+}
+
+.dashboard-cards {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 2rem 1.5rem;
+  min-width: 220px;
+  flex: 1 1 220px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.card i {
+  font-size: 2.2rem;
+  margin-bottom: 0.7rem;
+  color: var(--neon2);
+}
+.card h3 {
+  margin: 0.5rem 0 0 0;
+  font-size: 1.2rem;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 32px 0 var(--neon2);
+}
+.gradient-card {
+  background: var(--gradient);
+  color: #181a20;
+  box-shadow: 0 0 16px var(--neon2);
+}
+.gradient-card i {
+  color: #181a20;
+}
+
+/* Workout List */
+.workout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.exercise-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.2s;
+}
+.exercise-info {
+  flex: 1;
+}
+.exercise-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.exercise-details {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.exercise-completed {
+  color: var(--success);
+  font-weight: 700;
+}
+.complete-btn {
+  background: var(--neon2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.complete-btn.completed {
+  background: var(--success);
+  color: #181a20;
+  cursor: default;
+}
+
+/* Meal Cards */
+.meal-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.meal-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1rem;
+  min-width: 220px;
+  flex: 1 1 220px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.meal-card h4 {
+  margin: 0.5rem 0 0.2rem 0;
+  color: var(--neon);
+}
+.meal-card .calories {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+.meal-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 32px 0 var(--neon);
+}
+
+/* Membership Info */
+.membership-info {
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 2rem 1.5rem;
+  margin-top: 2rem;
+  max-width: 400px;
+}
+.membership-info .plan {
+  font-size: 1.2rem;
+  color: var(--neon2);
+  font-weight: 700;
+}
+.membership-info .expiry {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.membership-info .renew-btn {
+  background: var(--neon2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.2s;
+}
+.membership-info .renew-btn:hover {
+  background: var(--neon);
+  color: #181a20;
+}
+
+/* Account Form */
+.account-form {
+  max-width: 400px;
+  margin-top: 2rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 2rem 1.5rem;
+}
+.account-form .input-group {
+  margin-bottom: 1.2rem;
+}
+.account-form label {
+  color: var(--text-muted);
+}
+.account-form input {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: none;
+  background: #22242c;
+  color: var(--text-main);
+  margin-top: 0.3rem;
+  font-size: 1rem;
+}
+
+/* Admin Stats */
+.admin-stat {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--neon);
+  margin-top: 0.5rem;
+}
+
+/* Members Table */
+.members-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.members-table th, .members-table td {
+  padding: 1rem 0.7rem;
+  text-align: left;
+}
+.members-table th {
+  background: #23262f;
+  color: var(--neon2);
+  font-weight: 700;
+}
+.members-table tr {
+  border-bottom: 1px solid #23262f;
+}
+.members-table tr:last-child {
+  border-bottom: none;
+}
+.members-table td {
+  color: var(--text-main);
+}
+.delete-btn, .approve-btn {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.delete-btn:hover {
+  background: #b3001b;
+}
+.approve-btn {
+  background: var(--neon2);
+}
+.approve-btn:hover {
+  background: var(--neon);
+  color: #181a20;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .dashboard-cards, .meal-cards {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .main-content {
+    padding: 1.5rem 0.7rem 1rem 0.7rem;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar {
+    width: 60px;
+    padding-top: 1rem;
+  }
+  .sidebar .logo, .sidebar a span, .sidebar .logout-btn span {
+    display: none;
+  }
+  .sidebar a, .sidebar .logout-btn {
+    justify-content: center;
+    padding: 0.7rem 0.5rem;
+    font-size: 1.3rem;
+  }
+  .main-content {
+    margin-left: 60px;
+  }
+}
+@media (max-width: 500px) {
+  .login-container, .account-form, .membership-info {
+    padding: 1.2rem 0.7rem;
+  }
+  .sidebar {
+    width: 48px;
+  }
+  .main-content {
+    margin-left: 48px;
+    padding: 0.7rem 0.2rem 0.7rem 0.2rem;
+  }
+}
